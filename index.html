@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="atlas-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas — Infinite Progress</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/assets/atlas-theme.css">
+    <style>
+        /* 首页额外样式 */
+        .atlas-hero { padding: 120px 20px 60px; }
+        .atlas-hero-desc {
+            font-size: 15px; color: var(--text-muted); margin-top: 12px;
+            max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7;
+        }
+        .atlas-section-title {
+            font-size: 13px; font-weight: 600; color: var(--text-muted);
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px;
+        }
+        .atlas-posts { padding-bottom: 60px; }
+        .post-hidden { display: none !important; }
+        .empty-state {
+            text-align: center; padding: 60px 20px; color: var(--text-muted); font-size: 15px;
+        }
+        /* 统计数字 */
+        .atlas-stats {
+            display: flex; justify-content: center; gap: 40px; margin-top: 32px;
+        }
+        .atlas-stat {
+            text-align: center;
+        }
+        .atlas-stat-value {
+            font-size: 28px; font-weight: 700; color: var(--text-primary); line-height: 1;
+        }
+        .atlas-stat-label {
+            font-size: 12px; color: var(--text-muted); margin-top: 6px; letter-spacing: 0.05em;
+        }
+        @media (max-width: 640px) {
+            .atlas-stats { gap: 24px; }
+            .atlas-stat-value { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="atlas-nav">
+        <div class="atlas-nav-inner">
+            <a href="/" class="atlas-nav-logo">ATLAS</a>
+            <div class="atlas-nav-links">
+                <a href="/">首页</a>
+                <a href="#posts">探索</a>
+                <a href="https://github.com/HuishanLi1997" target="_blank">GitHub</a>
+                <button class="atlas-theme-toggle" onclick="AtlasTheme.toggle()" title="切换主题">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="atlas-main">
+        <!-- Hero -->
+        <section class="atlas-hero">
+            <h1 class="atlas-hero-title">ATLAS</h1>
+            <p class="atlas-hero-subtitle">Infinite Progress</p>
+            <p class="atlas-hero-desc">
+                探索 Atlas 工具矩阵，在数字与现实的交界处，寻找属于你的效率工具与创意实验。
+            </p>
+            <div class="atlas-stats">
+                <div class="atlas-stat">
+                    <div class="atlas-stat-value" id="statCount">0</div>
+                    <div class="atlas-stat-label">工具项目</div>
+                </div>
+                <div class="atlas-stat">
+                    <div class="atlas-stat-value" id="statCat">0</div>
+                    <div class="atlas-stat-label">分类</div>
+                </div>
+                <div class="atlas-stat">
+                    <div class="atlas-stat-value" id="statTag">0</div>
+                    <div class="atlas-stat-label">标签</div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="atlas-divider atlas-container" style="margin: 0 auto 40px;">
+
+        <!-- 双栏内容 -->
+        <div class="atlas-layout" id="posts">
+            <!-- 左侧：项目列表 -->
+            <div class="atlas-posts" id="postList"></div>
+
+            <!-- 右侧：侧边栏 -->
+            <aside class="atlas-sidebar">
+                <div class="atlas-sidebar-card">
+                    <div class="atlas-sidebar-title">关于 Atlas</div>
+                    <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin:0;">
+                        Atlas 是一个个人数字工具集合站，汇聚了各种有趣实用的 Web 工具、AI 实验、数据可视化和创意小游戏。
+                    </p>
+                </div>
+
+                <div class="atlas-sidebar-card">
+                    <div class="atlas-sidebar-title">分类</div>
+                    <ul class="atlas-sidebar-list" id="catList"></ul>
+                </div>
+
+                <div class="atlas-sidebar-card">
+                    <div class="atlas-sidebar-title">标签</div>
+                    <div class="atlas-tag-cloud" id="tagCloud"></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="atlas-footer">
+        <div class="atlas-footer-inner">
+            <p style="margin-bottom:8px;">
+                <a href="https://beian.miit.gov.cn/" target="_blank">陕ICP备2026008411号</a>
+            </p>
+            <p>Copyright &copy; 2016-2026 Atlas. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/atlas-theme.js"></script>
+    <script>
+        const PROJECTS = [
+            { title: 'SoulType', desc: '你的人格书签，在类型与标签中发现真实的自己。', tag: '测试', category: 'entertain', href: './test/' },
+            { title: '2018 时间胶囊', desc: '封存一段旧时光，打开属于2018年的记忆碎片与旋律。', tag: '记忆', category: 'entertain', href: './timecapsule2018/' },
+            { title: '旅游攻略', desc: '过滤软文推广，聚合真实旅行体验与避坑指南。', tag: '指南', category: 'entertain', href: './guide/' },
+            { title: '星球重力', desc: '在不同星球的重力下跳跃，体验宇宙的参差与乐趣。', tag: '游戏', category: 'entertain', href: './planet-gravity/' },
+            { title: '此刻地球', desc: '来自同步轨道的实时地球影像，每次刷新都是此刻的地球。', tag: '观测', category: 'entertain', href: './earth-now/' },
+            { title: '命运轮盘', desc: '选择困难症救星，转转盘决定今天吃什么、去哪玩。', tag: '工具', category: 'entertain', href: './wheel-decide/' },
+            { title: '百年倒计时', desc: '可视化你的人生进度，在历史长河中看见自己的位置。', tag: '人生', category: 'entertain', href: './life-timeline/' },
+            { title: '游戏街机厅', desc: '复古像素风小游戏合集，贪吃蛇、打砖块、飞机大战。', tag: '游戏', category: 'entertain', href: './arcade/' },
+            { title: 'AI 解梦器', desc: '梦境分析与可视化，探索潜意识的奇幻世界。', tag: 'AI', category: 'entertain', href: './dream-map/' },
+            { title: '深夜电台', desc: 'AI 睡前故事电台，用温柔的声音伴你入眠。', tag: '音频', category: 'entertain', href: './night-radio/' },
+            { title: '网球日报', desc: '网球赛事追踪与数据看板。', tag: '体育', category: 'entertain', href: './tennis-daily/' },
+            { title: '文件穿梭舱', desc: '安全、快速、无界的跨时空文件传输与分享通道。', tag: '传输', category: 'tools', href: './share/' },
+            { title: '热搜聚合', desc: '实时追踪抖音与微博的热搜榜单，每10分钟自动更新。', tag: '数据', category: 'tools', href: './hotrank/' },
+            { title: 'Git 记录', desc: '版本提交时间线，追踪每一次代码的进化轨迹。', tag: '开发', category: 'tools', href: './gitlog/' },
+            { title: 'AI 管家', desc: '基于 OpenClaw 的个人 AI 助手平台，智能对话与系统管理。', tag: 'AI', category: 'ai', href: './openclaw/' },
+            { title: 'OpenRouter Free', desc: 'OpenRouter 官方免费大模型实时监控，按能力分类检索。', tag: 'AI', category: 'ai', href: './openrouter/' },
+            { title: '知识图谱', desc: '3D 思维宇宙可视化，构建属于你的知识体系。', tag: '可视化', category: 'ai', href: './mind-universe/' },
+            { title: '卫星追踪', desc: '俯瞰地球脉搏，实时追踪每一颗划过天际的人造卫星。', tag: '观测', category: 'data', href: './satellites/' },
+            { title: '数据面板', desc: '访问统计与服务器状态监控，数据驱动的站点运维。', tag: '监控', category: 'data', href: './stats/' },
+            { title: '任务报告', desc: 'Hermes Agent 定时任务报告中心，日报与状态一览。', tag: '报告', category: 'data', href: './hermes-reports/' },
+            { title: '蜂窝裤收纳', desc: '六边形蜂巢结构的裤子收纳可视化工具。', tag: '生活', category: 'data', href: './honeycomb-pants/' },
+            { title: 'Atlas Forum', desc: '匿名吃瓜区，一个无拘无束的轻量化交流角落。', tag: '社区', category: 'community', href: './forum/' },
+            { title: 'Hermes 微信', desc: 'Hermes 微信机器人状态与交互面板。', tag: '机器人', category: 'community', href: './hermes-weixin/' },
+        ];
+
+        const CATEGORIES = {
+            all: { name: '全部', count: PROJECTS.length },
+            entertain: { name: '娱乐生活', count: PROJECTS.filter(p => p.category === 'entertain').length },
+            tools: { name: '工具效率', count: PROJECTS.filter(p => p.category === 'tools').length },
+            ai: { name: 'AI 智能', count: PROJECTS.filter(p => p.category === 'ai').length },
+            data: { name: '数据观测', count: PROJECTS.filter(p => p.category === 'data').length },
+            community: { name: '社区', count: PROJECTS.filter(p => p.category === 'community').length },
+        };
+
+        let currentFilter = 'all';
+        let currentTag = null;
+
+        function renderPosts() {
+            const container = document.getElementById('postList');
+            const filtered = PROJECTS.filter(p => {
+                if (currentFilter !== 'all' && p.category !== currentFilter) return false;
+                if (currentTag && p.tag !== currentTag) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state">该分类下暂无项目</div>';
+                return;
+            }
+
+            container.innerHTML = '<div class="atlas-section-title">项目列表</div>' +
+                filtered.map(p => `
+                    <article class="atlas-post-card" onclick="location.href='${p.href}'">
+                        <div class="atlas-post-meta">
+                            <span class="atlas-post-tag">${p.tag}</span>
+                            <span class="atlas-post-date">${CATEGORIES[p.category].name}</span>
+                        </div>
+                        <h2 class="atlas-post-title">${p.title}</h2>
+                        <p class="atlas-post-excerpt">${p.desc}</p>
+                    </article>
+                `).join('');
+        }
+
+        function renderCats() {
+            const container = document.getElementById('catList');
+            container.innerHTML = Object.entries(CATEGORIES).map(([key, cat]) => `
+                <li>
+                    <a href="javascript:void(0)" onclick="filterCat('${key}')" class="cat-link ${key === currentFilter ? 'active' : ''}">
+                        ${cat.name}
+                        <span class="count">${cat.count}</span>
+                    </a>
+                </li>
+            `).join('');
+        }
+
+        function renderTags() {
+            const container = document.getElementById('tagCloud');
+            const tags = [...new Set(PROJECTS.map(p => p.tag))];
+            container.innerHTML = tags.map(tag => {
+                const active = tag === currentTag ? 'style="background:var(--accent);color:#fff;border-color:var(--accent);"' : '';
+                return `<span class="atlas-tag" onclick="filterTag('${tag}')" ${active}>${tag}</span>`;
+            }).join('');
+        }
+
+        function filterCat(cat) {
+            currentFilter = cat;
+            currentTag = null;
+            renderPosts();
+            renderCats();
+            renderTags();
+        }
+
+        function filterTag(tag) {
+            if (currentTag === tag) {
+                currentTag = null;
+            } else {
+                currentTag = tag;
+            }
+            renderPosts();
+            renderTags();
+        }
+
+        // 更新统计
+        document.getElementById('statCount').textContent = PROJECTS.length;
+        document.getElementById('statCat').textContent = Object.keys(CATEGORIES).length - 1;
+        document.getElementById('statTag').textContent = new Set(PROJECTS.map(p => p.tag)).size;
+
+        // 初始化渲染
+        renderPosts();
+        renderCats();
+        renderTags();
+    </script>
+    <style>
+        .cat-link { width: 100%; }
+        .cat-link.active { color: var(--accent); font-weight: 600; }
+        .cat-link.active .count { background: var(--accent); color: #fff; }
+    </style>
+</body>
+</html>
